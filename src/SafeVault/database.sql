@@ -1,0 +1,8 @@
+CREATE TABLE IF NOT EXISTS Users (
+    UserID INTEGER PRIMARY KEY AUTOINCREMENT,
+    Username TEXT NOT NULL UNIQUE,
+    Email TEXT NOT NULL UNIQUE,
+    PasswordHash TEXT NOT NULL,
+    Role TEXT NOT NULL DEFAULT 'user' CHECK (Role IN ('user', 'admin')),
+    CreatedAt TEXT NOT NULL
+);
